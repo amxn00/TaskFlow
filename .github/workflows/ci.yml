@@ -10,10 +10,15 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
+      # Fetch the branch ref rather than the event SHA. This also keeps CI
+      # compatible with commits created through GitHub's Contents API.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm install
       - run: npm run typecheck
       - run: npm test
