@@ -5,7 +5,7 @@ import {
   ListFilter, MoreHorizontal, Plus, Search, Settings2, Sparkles, Target,
   Trash2, X, Zap,
 } from "lucide-react";
-import { exportCalendar, getGreeting, loadTasks, PROJECTS, saveTasks, type Priority, type Task, createTask } from "./lib/tasks";
+import { exportCalendar, getGreeting, loadTasks, PROJECTS, saveTasks, STORAGE_KEY, type Priority, type Task, createTask } from "./lib/tasks";
 
 type View = "today" | "upcoming" | "all" | "completed";
 type Filter = "all" | Priority;
@@ -30,8 +30,11 @@ function dateLabel(date: string) {
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>(() => {
-    const loaded = loadTasks(localStorage);
-    return loaded.length ? loaded : seed;
+    try {
+      return localStorage.getItem(STORAGE_KEY) === null ? seed : loadTasks(localStorage);
+    } catch {
+      return seed;
+    }
   });
   const [view, setView] = useState<View>("today");
   const [project, setProject] = useState("All projects");
