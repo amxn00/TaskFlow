@@ -12,7 +12,7 @@ jobs:
     steps:
       # Fetch the branch ref rather than the event SHA. This also keeps CI
       # compatible with commits created through GitHub's Contents API.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-node@v4
